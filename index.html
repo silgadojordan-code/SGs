@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG® — Ropa Deportiva y Urbana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-main: #0c0d0c;
+      --bg-panel: #131513;
+      --bg-card: #181b18;
+      --neon: #ccff00;
+      --neon-soft: rgba(204, 255, 0, 0.14);
+      --neon-border: rgba(204, 255, 0, 0.34);
+      --text-main: #f4f6f2;
+      --text-muted: #9fa69b;
+      --border-line: rgba(255, 255, 255, 0.09);
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-display);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(204, 255, 0, 0.08), transparent 42%),
+        linear-gradient(180deg, #090a09 0%, var(--bg-main) 45%, var(--bg-panel) 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+    .top-strip {
+      background: #060706;
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(204, 255, 0, 0.2);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 13, 12, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+      padding: 10px 0;
+    }
+    .brand-wrap { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-title { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .brand-title sup { font-size: 11px; color: var(--neon); margin-left: 1px; }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .nav-menu a:hover { color: var(--neon); }
+
+    .header-tools { display: flex; align-items: center; gap: 10px; }
+    .search-wrap { position: relative; display: none; }
+    .search-field {
+      width: 190px;
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+      outline: none;
+    }
+    .search-field:focus { border-color: var(--neon); }
+    .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--neon);
+      pointer-events: none;
+    }
+
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .bag-btn:hover { background: var(--neon); color: #090a09; }
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--neon);
+      color: #090a09;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .mobile-search { padding: 0 0 12px; }
+    .mobile-search .search-wrap,
+    .mobile-search .search-field { display: block; width: 100%; }
+
+    .hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: contrast(1.12) saturate(0.8);
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 10, 9, 0.96) 0%, rgba(12, 13, 12, 0.82) 55%, rgba(9, 10, 9, 0.62) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 640px; padding: 54px 0; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-border);
+      background: var(--neon-soft);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-h1 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-h1 span { color: var(--neon); }
+    .hero-p { font-size: 15px; color: var(--text-muted); max-width: 500px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--neon);
+      color: #090a09;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: rgba(24, 27, 24, 0.8);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--neon); color: var(--neon); }
+
+    .stripe-divider {
+      height: 3px;
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--neon) 0px,
+        var(--neon) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      opacity: 0.65;
+    }
+
+    .section { padding: 52px 0; }
+    .section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 4px;
+    }
+    .section-h2 { font-size: 30px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .chip-btn.active { background: var(--neon); color: #090a09; border-color: var(--neon); }
+
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .card-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-bottom: 2px solid var(--neon);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card-thumb { position: relative; width: 100%; height: 220px; background: #101210; overflow: hidden; }
+    .card-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #090a09;
+      color: var(--neon);
+      border: 1px solid var(--neon-border);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px; }
+    .card-cat {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 4px;
+    }
+    .card-name { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+    .sizes-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .sizes-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .sz-btn {
+      min-width: 34px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-line);
+      background: #101210;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sz-btn.active { background: var(--neon); color: #090a09; border-color: var(--neon); }
+    .card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-line);
+    }
+    .card-price { font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .add-bag {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-border);
+      background: #101210;
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-bag:hover { background: var(--neon); color: #090a09; }
+
+    .site-foot {
+      background: #060706;
+      padding: 40px 0 24px;
+      border-top: 1px solid var(--border-line);
+    }
+    .foot-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .foot-copy { font-size: 13px; color: var(--text-muted); max-width: 440px; }
+    .foot-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 18px;
+      font-size: 12px;
+      color: #777e74;
+    }
+
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 80; display: none; }
+    .drawer-bg.open { display: block; }
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: var(--bg-main);
+      border-left: 1px solid var(--border-line);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .bag-drawer.open { transform: translateX(0); }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: #060706;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .drawer-h3 { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--neon); }
+    .x-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-line);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 14px 18px; }
+    .bag-empty { text-align: center; padding: 42px 12px; color: var(--text-muted); font-size: 14px; }
+    .bag-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-line); }
+    .bag-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .bag-info { flex: 1; min-width: 0; }
+    .bag-name { font-size: 13px; font-weight: 700; }
+    .bag-meta { font-size: 11px; color: var(--text-muted); margin: 2px 0 8px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
+    .q-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-foot { padding: 16px 18px; border-top: 1px solid var(--border-line); background: var(--bg-panel); }
+    .sub-line { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+
+    .notice {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--neon);
+      color: #090a09;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    .notice.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (min-width: 640px) {
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+      .foot-bottom { flex-direction: row; justify-content: space-between; }
+    }
+    @media (min-width: 768px) {
+      .nav-menu, .header-tools .search-wrap { display: flex; }
+      .header-tools .search-wrap { display: block; }
+      .mobile-search { display: none; }
+      .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .card-thumb { height: 245px; }
+    }
+    @media (min-width: 1024px) {
+      .grid-cards { grid-template-columns: repeat(4, 1fr); }
+      .hero-h1 { font-size: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">SG® Oficial • Ropa Deportiva &amp; Urbana • Envío Rápido</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <a href="#top" class="brand-wrap" aria-label="SG Ropa Deportiva y Urbana">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="7" fill="#181b18" stroke="#ccff00" stroke-width="1.5" />
+            <path d="M9 24L15 11H19L13 24H9Z" fill="#ccff00" />
+            <path d="M16 24L22 11H26L20 24H16Z" fill="#f4f6f2" />
+            <path d="M23 24L27 15H30L26 24H23Z" fill="#ccff00" />
+          </svg>
+          <span class="brand-title">SG<sup>®</sup></span>
+        </a>
+
+        <nav class="nav-menu" aria-label="Navegación">
+          <a href="#tienda">Catálogo</a>
+          <a href="#top">Drop</a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-field" data-search placeholder="Buscar prenda..." />
+          </div>
+          <button type="button" class="bag-btn" id="openBagBtn">
+            <span>Bolsa</span>
+            <span class="bag-count" id="bagCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-search">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="search-field" data-search placeholder="Buscar camisetas, buzos..." />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <img
+      src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80"
+      alt="Entrenamiento urbano SG"
+      class="hero-photo"
+    />
+    <div class="hero-shade"></div>
+    <div class="container hero-inner">
+      <div class="hero-kicker">SG® • Calle &amp; Gimnasio</div>
+      <h1 class="hero-h1">Movimiento <span>Sin Límites</span></h1>
+      <p class="hero-p">
+        Prendas deportivas y urbanas con corte limpio, resistencia real y presencia en cada entrenamiento.
+      </p>
+      <div class="cta-row">
+        <a href="#tienda" class="btn-neon">Ver Catálogo</a>
+        <button type="button" class="btn-ghost" id="quickBagBtn">Abrir Bolsa</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe-divider"></div>
+  <section class="section" id="tienda">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Drop Actual</div>
+          <h2 class="section-h2">Catálogo SG®</h2>
+        </div>
+
+        <div class="chips" id="catChips">
+          <button type="button" class="chip-btn active" data-cat="Todos">Todos</button>
+          <button type="button" class="chip-btn" data-cat="Camisetas">Camisetas</button>
+          <button type="button" class="chip-btn" data-cat="Buzos">Buzos</button>
+          <button type="button" class="chip-btn" data-cat="Joggers">Joggers</button>
+        </div>
+      </div>
+
+      <div class="grid-cards" id="cardsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-top">
+        <a href="#top" class="brand-wrap" aria-label="SG Ropa Deportiva y Urbana">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="7" fill="#181b18" stroke="#ccff00" stroke-width="1.5" />
+            <path d="M9 24L15 11H19L13 24H9Z" fill="#ccff00" />
+            <path d="M16 24L22 11H26L20 24H16Z" fill="#f4f6f2" />
+            <path d="M23 24L27 15H30L26 24H23Z" fill="#ccff00" />
+          </svg>
+          <span class="brand-title">SG<sup>®</sup></span>
+        </a>
+        <p class="foot-copy">
+          Ropa deportiva y urbana diseñada para moverte con comodidad, actitud y estilo todos los días.
+        </p>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 SG®. Todos los derechos reservados.</span>
+        <span>Ropa Deportiva &amp; Urbana</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-bg" id="drawerBg"></div>
+
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Bolsa de compras">
+    <div class="drawer-top">
+      <h3 class="drawer-h3">Tu Bolsa</h3>
+      <button type="button" class="x-btn" id="closeBagBtn" aria-label="Cerrar bolsa">×</button>
+    </div>
+
+    <div class="drawer-list" id="bagList"></div>
+
+    <div class="drawer-foot">
+      <div class="sub-line">
+        <span>Subtotal</span>
+        <span id="bagSubtotal">$0</span>
+      </div>
+      <button type="button" class="btn-neon" style="width: 100%;" id="finishBagBtn">
+        Finalizar Compra
+      </button>
+    </div>
+  </aside>
+
+  <div class="notice" id="notice"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "camiseta-core-sg",
+        name: "Camiseta Training Core SG®",
+        category: "Camisetas",
+        price: 58000,
+        badge: "Top",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "camiseta-street-volt",
+        name: "Camiseta Oversize Street SG®",
+        category: "Camisetas",
+        price: 64000,
+        badge: "Nuevo",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "buzo-hoodie-oscuro",
+        name: "Buzo Hoodie Urbano SG®",
+        category: "Buzos",
+        price: 118000,
+        badge: "Drop",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "buzo-crew-gym",
+        name: "Buzo Cuello Redondo Gym SG®",
+        category: "Buzos",
+        price: 98000,
+        badge: "",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "jogger-track-sg",
+        name: "Jogger Deportivo Track SG®",
+        category: "Joggers",
+        price: 92000,
+        badge: "Fit",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "jogger-cargo-calle",
+        name: "Jogger Urbano Relax SG®",
+        category: "Joggers",
+        price: 96000,
+        badge: "Limitado",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    const appState = {
+      cat: "Todos",
+      query: "",
+      sizes: {},
+      bag: []
+    };
+
+    ITEMS.forEach((item) => {
+      appState.sizes[item.id] = item.sizes[1] || item.sizes[0];
+    });
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const catChips = document.getElementById("catChips");
+    const bagDrawer = document.getElementById("bagDrawer");
+    const drawerBg = document.getElementById("drawerBg");
+    const bagList = document.getElementById("bagList");
+    const bagCount = document.getElementById("bagCount");
+    const bagSubtotal = document.getElementById("bagSubtotal");
+    const notice = document.getElementById("notice");
+
+    function money(val) {
+      return "$" + Number(val || 0).toLocaleString("es-CO");
+    }
+
+    function ping(msg) {
+      notice.textContent = msg;
+      notice.classList.add("show");
+      clearTimeout(ping._t);
+      ping._t = setTimeout(() => notice.classList.remove("show"), 2200);
+    }
+
+    function filteredItems() {
+      const q = appState.query.trim().toLowerCase();
+      return ITEMS.filter((it) => {
+        const okCat = appState.cat === "Todos" || it.category === appState.cat;
+        const okQuery = !q || it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q);
+        return okCat && okQuery;
+      });
+    }
+
+    function drawCards() {
+      const list = filteredItems();
+      if (!list.length) {
+        cardsGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#9fa69b;">No hay prendas con ese filtro.</p>';
+        return;
+      }
+
+      cardsGrid.innerHTML = list
+        .map((it) => {
+          const chosen = appState.sizes[it.id] || it.sizes[0];
+          const szButtons = it.sizes
+            .map(
+              (sz) =>
+                `<button type="button" class="sz-btn ${sz === chosen ? "active" : ""}" data-sz-id="${it.id}" data-sz="${sz}">${sz}</button>`
+            )
+            .join("");
+
+          return `
+            <article class="card-item">
+              <div class="card-thumb">
+                <img src="${it.image}" alt="${it.name}" loading="lazy" />
+                ${it.badge ? `<span class="card-badge">${it.badge}</span>` : ""}
+              </div>
+              <div class="card-body">
+                <div class="card-cat">${it.category}</div>
+                <h3 class="card-name">${it.name}</h3>
+                <div class="sizes-title">Talla</div>
+                <div class="sizes-row">${szButtons}</div>
+                <div class="card-foot">
+                  <span class="card-price">${money(it.price)}</span>
+                  <button type="button" class="add-bag" data-add="${it.id}">Agregar</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function addItem(id) {
+      const it = ITEMS.find((x) => x.id === id);
+      if (!it) return;
+      const size = appState.sizes[id] || it.sizes[0];
+      const found = appState.bag.find((row) => row.id === id && row.size === size);
+      if (found) {
+        found.qty += 1;
+      } else {
+        appState.bag.push({
+          id: it.id,
+          name: it.name,
+          price: it.price,
+          image: it.image,
+          size,
+          qty: 1
+        });
+      }
+      drawBag();
+      ping(`Agregado: ${it.name} (${size})`);
+    }
+
+    function changeQty(idx, delta) {
+      const row = appState.bag[idx];
+      if (!row) return;
+      row.qty += delta;
+      if (row.qty <= 0) appState.bag.splice(idx, 1);
+      drawBag();
+    }
+
+    function drawBag() {
+      const units = appState.bag.reduce((acc, r) => acc + r.qty, 0);
+      const total = appState.bag.reduce((acc, r) => acc + r.price * r.qty, 0);
+      bagCount.textContent = String(units);
+      bagSubtotal.textContent = money(total);
+
+      if (!appState.bag.length) {
+        bagList.innerHTML = '<div class="bag-empty">Tu bolsa está vacía. Agrega una prenda desde el catálogo.</div>';
+        return;
+      }
+
+      bagList.innerHTML = appState.bag
+        .map(
+          (r, i) => `
+            <div class="bag-row">
+              <img src="${r.image}" alt="${r.name}" class="bag-img" />
+              <div class="bag-info">
+                <div class="bag-name">${r.name}</div>
+                <div class="bag-meta">Talla: ${r.size} • ${money(r.price)}</div>
+                <div class="qty-box">
+                  <button type="button" class="q-btn" data-idx="${i}" data-d="-1">−</button>
+                  <span>${r.qty}</span>
+                  <button type="button" class="q-btn" data-idx="${i}" data-d="1">+</button>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function openBag() {
+      bagDrawer.classList.add("open");
+      drawerBg.classList.add("open");
+    }
+
+    function closeBag() {
+      bagDrawer.classList.remove("open");
+      drawerBg.classList.remove("open");
+    }
+
+    catChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      appState.cat = btn.dataset.cat;
+      catChips.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      drawCards();
+    });
+
+    document.querySelectorAll("[data-search]").forEach((inp) => {
+      inp.addEventListener("input", (e) => {
+        const v = e.target.value;
+        appState.query = v;
+        document.querySelectorAll("[data-search]").forEach((other) => {
+          if (other !== e.target) other.value = v;
+        });
+        drawCards();
+      });
+    });
+
+    cardsGrid.addEventListener("click", (e) => {
+      const sz = e.target.closest("[data-sz-id]");
+      if (sz) {
+        appState.sizes[sz.dataset.szId] = sz.dataset.sz;
+        drawCards();
+        return;
+      }
+      const add = e.target.closest("[data-add]");
+      if (add) addItem(add.dataset.add);
+    });
+
+    bagList.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-idx]");
+      if (!b) return;
+      changeQty(Number(b.dataset.idx), Number(b.dataset.d));
+    });
+
+    document.getElementById("openBagBtn").addEventListener("click", openBag);
+    document.getElementById("quickBagBtn").addEventListener("click", openBag);
+    document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+    drawerBg.addEventListener("click", closeBag);
+
+    document.getElementById("finishBagBtn").addEventListener("click", () => {
+      if (!appState.bag.length) {
+        ping("Agrega una prenda primero");
+        return;
+      }
+      const total = appState.bag.reduce((acc, r) => acc + r.price * r.qty, 0);
+      ping(`Pedido listo por ${money(total)} en SG®`);
+    });
+
+    drawCards();
+    drawBag();
+  </script>
+</body>
+</html>
